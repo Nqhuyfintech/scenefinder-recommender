@@ -1,0 +1,199 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Source+Sans+3:wght@400;500;600;700&display=swap");
+
+:root {
+  --ink: #121110;
+  --surface: #1c1a18;
+  --line: #34302b;
+  --text: #f2ede4;
+  --muted: #a8a095;
+  --amber: #e4a52e;
+  --sage: #8fa89a;
+}
+
+html, body, [class*="css"], .stApp {
+  font-family: "Source Sans 3", "Source Sans Pro", sans-serif;
+}
+
+.stApp {
+  background: var(--ink);
+  color: var(--text);
+}
+
+.block-container {
+  max-width: 1120px;
+  padding: 32px 40px 64px;
+}
+
+.scene-header {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 16px;
+  margin-bottom: 40px;
+}
+
+.wordmark, .selected-title, .feature-title, .list-title {
+  font-family: "Newsreader", Georgia, serif;
+}
+
+.wordmark {
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.header-note, .intro, .meta, .details, .empty-copy, .footer-note {
+  color: var(--muted);
+}
+
+.header-note {
+  font-size: 14px;
+  text-align: right;
+}
+
+.section-label {
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.intro {
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 65ch;
+  margin: 0 0 24px;
+}
+
+.search-row {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 40px;
+}
+
+.selected-panel, .feature-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 24px;
+  margin: 24px 0 40px;
+}
+
+.selected-title {
+  color: var(--text);
+  font-size: 40px;
+  line-height: 1.05;
+  margin: 8px 0 12px;
+}
+
+.feature-panel {
+  border-top: 3px solid var(--amber);
+}
+
+.feature-rank, .list-rank {
+  color: var(--amber);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.feature-title {
+  color: var(--text);
+  font-size: 32px;
+  line-height: 1.1;
+  margin: 8px 0 10px;
+}
+
+.list-item {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 180px;
+  gap: 16px;
+  padding: 24px 0;
+  align-items: start;
+}
+
+.list-title {
+  color: var(--text);
+  font-size: 24px;
+  line-height: 1.15;
+  margin: 0 0 6px;
+}
+
+.meta, .details, .common, .description {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.description {
+  color: var(--text);
+  max-width: 65ch;
+  margin: 12px 0 0;
+}
+
+.description-clip {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.common {
+  color: var(--sage);
+  margin-top: 8px;
+}
+
+.genre {
+  color: var(--sage);
+  display: inline-block;
+  font-size: 14px;
+  margin: 0 8px 8px 0;
+}
+
+.footer-note {
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  margin-top: 40px;
+  padding-top: 16px;
+}
+
+.stButton > button, div[data-testid="stFormSubmitButton"] button {
+  background: var(--amber) !important;
+  border: 1px solid var(--amber) !important;
+  border-radius: 6px !important;
+  color: var(--ink) !important;
+  font-weight: 600 !important;
+  min-height: 42px;
+}
+
+.stButton > button:hover, div[data-testid="stFormSubmitButton"] button:hover {
+  background: #f0b845 !important;
+  border-color: #f0b845 !important;
+}
+
+.stButton > button:focus-visible, div[data-testid="stFormSubmitButton"] button:focus-visible,
+input:focus-visible, button:focus-visible {
+  outline: 3px solid var(--sage) !important;
+  outline-offset: 2px;
+}
+
+[data-testid="stRadio"] label p, [data-testid="stSelectbox"] label p,
+[data-testid="stTextInput"] label p {
+  color: var(--text);
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .block-container { padding: 24px 16px 48px; }
+  .scene-header { align-items: flex-start; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+  .header-note { text-align: left; }
+  .selected-title { font-size: 32px; }
+  .feature-title { font-size: 28px; }
+  .list-item { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
+  .list-action { grid-column: 2; }
+}

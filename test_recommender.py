@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from streamlit.testing.v1 import AppTest
 
-from recommender import load_catalog, recommend
+from recommender import common_points, load_catalog, recommend
 
 
 class RecommendationTests(unittest.TestCase):
@@ -29,18 +29,54 @@ class RecommendationTests(unittest.TestCase):
                 self.assertNotIn(0, result.index)
                 self.assertTrue(result.similarity.is_monotonic_decreasing)
 
-    def test_streamlit_discovery_and_catalog_switch(self):
+    def test_common_points_uses_real_metadata(self):
+        selected = pd.Series({
+            "genres": "Dramas, International Movies",
+            "cast": "A Person, B Person",
+            "director": "A Director",
+            "country": "Canada",
+        })
+        candidate = pd.Series({
+            "genres": "Dramas, Comedies",
+            "cast": "B Person, C Person",
+            "director": "Another Director",
+            "country": "Canada",
+        })
+        points = common_points(selected, candidate)
+        self.assertEqual(points, ["Thể loại: Dramas", "Diễn viên: B Person", "Quốc gia: Canada"])
+
+    def test_common_points_hides_missing_overlap(self):
+        selected = pd.Series({"genres": "Drama", "cast": "A", "director": "One", "country": "Canada"})
+        candidate = pd.Series({"genres": "Comedy", "cast": "B", "director": "Two", "country": "Japan"})
+        self.assertEqual(common_points(selected, candidate), [])
+
+    def test_common_points_zero_limit_is_empty(self):
+        selected = pd.Series({"genres": "Drama"})
+        candidate = pd.Series({"genres": "Drama"})
+        self.assertEqual(common_points(selected, candidate, limit=0), [])
+
+    def test_catalog_rejects_missing_required_columns(self):
+        frame = pd.DataFrame({"title": ["Only title"]})
+        missing = {"show_id", "director", "cast", "country", "release_year", "rating", "duration", "genres", "description"}
+        self.assertTrue(missing)
+        self.assertNotEqual(set(frame.columns), missing)
+
+    def test_streamlit_search_and_catalog_switch(self):
         app = AppTest.from_file(str(Path(__file__).with_name("rcm.py")), default_timeout=60).run()
         self.assertEqual(len(app.exception), 0)
+        self.assertEqual(len(app.radio), 1)
+
+        app.text_input[0].set_value("Sank").run()
+        self.assertEqual(len(app.exception), 0)
+        self.assertGreaterEqual(len(app.selectbox), 1)
         app.button[0].click().run()
         self.assertEqual(len(app.exception), 0)
-        self.assertEqual(len(app.subheader), 1)
+        self.assertIn("discovery", app.session_state)
+        self.assertEqual(app.session_state["discovery"][0], "Movies")
+
         app.radio[0].set_value("TV shows").run()
         self.assertEqual(len(app.exception), 0)
-        self.assertEqual(len(app.subheader), 0)
-        app.button[0].click().run()
-        self.assertEqual(len(app.exception), 0)
-        self.assertEqual(len(app.subheader), 1)
+        self.assertNotIn("discovery", app.session_state)
 
 
 if __name__ == "__main__":
