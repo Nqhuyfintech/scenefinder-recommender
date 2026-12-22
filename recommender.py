@@ -71,6 +71,38 @@ def common_points(selected_row, candidate_row, limit=3):
     return shared
 
 
+def filter_catalog(frame, query="", genres=(), years=None, ratings=()):
+    """Filter metadata without changing the row indices used by the matrix.
+
+    Genres match any selected genre; separate filter groups are combined with AND.
+    The rating column contains age classifications, not audience review scores.
+    """
+    mask = pd.Series(True, index=frame.index)
+    if query.strip():
+        mask &= frame["title"].str.casefold().str.contains(
+            query.strip().casefold(), regex=False, na=False
+        )
+    if genres:
+        wanted = {genre.casefold() for genre in genres}
+        mask &= frame["genres"].map(lambda value: bool(wanted.intersection(_values(value))))
+    if years is not None:
+        mask &= pd.to_numeric(frame["release_year"], errors="coerce").between(*years)
+    if ratings:
+        mask &= frame["rating"].isin(ratings)
+    return frame.loc[mask]
+
+
+def catalog_options(frame):
+    """Derive filter choices and headline figures from the current catalog."""
+    years = pd.to_numeric(frame["release_year"], errors="coerce").dropna()
+    return {
+        "genres": sorted({genre.strip() for value in frame["genres"] for genre in str(value).split(",") if genre.strip()}),
+        "ratings": sorted({str(value).strip() for value in frame["rating"] if str(value).strip()}),
+        "years": (int(years.min()), int(years.max())) if not years.empty else None,
+        "total": len(frame),
+    }
+
+
 def recommend(frame, matrix, selected_index, limit=10):
     """Exclude the selected row explicitly, including when similarity scores tie."""
     scores = matrix[selected_index]

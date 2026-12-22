@@ -4,11 +4,27 @@ A polished Streamlit app for discovering movies and TV shows with similar conten
 
 ## Features
 
-- Separate Movies and TV shows catalogs.
-- Top-10 recommendations with similarity ranking.
-- Responsive dark UI with readable recommendation cards.
+- Vietnamese discovery interface with separate Movies and TV shows catalogs.
+- Literal, case-insensitive title search plus genre, release-year and age-classification filters.
+- A preview of the selected title, with expandable cast and director information.
+- Up to 10 content-based recommendations with explanations from shared catalog metadata.
+- Continue discovery from any recommended or saved title.
+- A session watchlist: save and remove titles across both catalogs without signing in.
+- Catalog counts and release-year ranges calculated from the real dataset.
+- Independent-cinema styling, keyboard focus indicators and a single-column mobile layout.
 - Local data paths that work from any launch directory.
 - No account or external API key required.
+
+## Use the app
+
+1. Choose **Khám phá**, then **Movies** or **TV shows**.
+2. Enter part of a title, optionally open **Bộ lọc catalog**, and select a matching title.
+3. Select **Find similar** to generate recommendations. Filters apply to the starting-title picker, not to the recommendation ranking; the similarity algorithm is unchanged.
+4. Select **Lưu để xem** to add a title to **Đã lưu**, or **Tìm tiếp từ phim này** to use it as the next starting point.
+
+The `rating` field is an age/content classification, not an audience review score. The app does not invent star ratings, poster images or streaming availability.
+
+The watchlist exists only in the current Streamlit session. It is not stored in a database or synchronized between devices, and can be lost when the session ends. Changing Movies/TV shows clears incompatible recommendations but does not clear the watchlist.
 
 ## Run locally
 
